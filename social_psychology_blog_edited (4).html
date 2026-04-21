@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Matters | Social Psychology Reflections</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #D4654E;
+            --secondary: #2C5F4F;
+            --accent: #E8B85D;
+            --dark: #1A1A1A;
+            --light: #F8F5F0;
+            --cream: #FFF8F0;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--secondary) 0%, #1f4739 100%);
+            color: white;
+            padding: 4rem 2rem 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-30px, 30px) rotate(180deg); }
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1.blog-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -2px;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .blog-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 300;
+            animation: slideUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            font-size: 0.95rem;
+            opacity: 0.8;
+            animation: slideUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .blog-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Navigation */
+        nav {
+            max-width: 1200px;
+            margin: -3rem auto 0;
+            position: relative;
+            z-index: 10;
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 10px 40px var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Post Grid */
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        /* Post Card */
+        .post-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeIn 0.6s ease-out backwards;
+            position: relative;
+        }
+
+        .post-card:nth-child(1) { animation-delay: 0.1s; }
+        .post-card:nth-child(2) { animation-delay: 0.2s; }
+        .post-card:nth-child(3) { animation-delay: 0.3s; }
+        .post-card:nth-child(4) { animation-delay: 0.4s; }
+        .post-card:nth-child(5) { animation-delay: 0.5s; }
+        .post-card:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .post-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .post-header-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .post-card:hover .post-header-img {
+            transform: scale(1.05);
+        }
+
+        .post-content {
+            padding: 2rem;
+        }
+
+        .post-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), #c75543);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .post-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            line-height: 1.3;
+        }
+
+        .post-date {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .post-excerpt {
+            color: #444;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .post-reflection {
+            background: var(--cream);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            color: #555;
+        }
+
+        .post-reflection strong {
+            color: var(--secondary);
+            font-style: normal;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: gap 0.3s;
+        }
+
+        .read-more:hover {
+            gap: 1rem;
+        }
+
+        /* Featured Post */
+        .featured-post {
+            background: linear-gradient(135deg, var(--secondary) 0%, #1f4739 100%);
+            color: white;
+            border-radius: 24px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .featured-post::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .featured-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .featured-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .featured-post h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .featured-post p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        /* Media Gallery */
+        .media-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .media-item {
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            transition: transform 0.3s;
+        }
+
+        .media-item:hover {
+            transform: scale(1.05);
+        }
+
+        /* Section Divider */
+        .section-divider {
+            margin: 5rem 0 3rem;
+            text-align: center;
+        }
+
+        .section-divider h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+            padding: 0 2rem;
+        }
+
+        .section-divider h2::before,
+        .section-divider h2::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--primary));
+        }
+
+        .section-divider h2::before {
+            right: 100%;
+            transform: translateY(-50%);
+        }
+
+        .section-divider h2::after {
+            left: 100%;
+            transform: translateY(-50%) scaleX(-1);
+        }
+
+        /* Quote Block */
+        .quote-block {
+            background: white;
+            border-left: 5px solid var(--primary);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 0 12px 12px 0;
+            box-shadow: 0 4px 20px var(--shadow);
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--dark);
+        }
+
+        .quote-author {
+            margin-top: 1rem;
+            font-size: 1rem;
+            font-style: normal;
+            color: #666;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 5rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1.blog-title {
+                font-size: 3rem;
+            }
+
+            .posts-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .section-divider h2::before,
+            .section-divider h2::after {
+                width: 50px;
+            }
+        }
+
+        /* Scroll Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            z-index: 1000;
+            transition: width 0.1s;
+        }
+
+        /* Loading Animation for Images */
+        .loading-placeholder {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <header>
+        <div class="header-content">
+            <h1 class="blog-title">Mind Matters</h1>
+            <p class="blog-subtitle">A Journey Through Social Psychology | Barcelona Spring 2025</p>
+            <div class="blog-meta">
+                <span>📚 24 Reflections</span>
+                <span>🧠 Social Psychology</span>
+                <span>🌍 Barcelona Experience</span>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-links">
+            <a href="#all-posts">All Posts</a>
+            <a href="#culture">Culture</a>
+            <a href="#cognition">Cognition</a>
+            <a href="#influence">Social Influence</a>
+            <a href="#groups">Groups & Leadership</a>
+            <a href="#relationships">Relationships</a>
+        </div>
+        <div class="nav-links">
+            <a href="#about">About This Blog</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Featured Post -->
+        <section class="featured-post">
+            <div class="featured-content">
+                <span class="featured-badge">✨ Latest Reflection</span>
+                <h2>First Impressions: The Streets of Barcelona Experiment</h2>
+                <p><strong>Class 6: Social Perception and Cognition</strong></p>
+                <p>Today's street experiment completely shifted how I think about the snap judgments I make every day. We observed people on La Rambla for 30 seconds and wrote down our first impressions, then compared them with actual conversations. The disconnect was staggering...</p>
+                <div class="post-reflection">
+                    <strong>💭 Personal Reflection</strong>
+                    I realized I've been doing this unconsciously in every café, every metro ride, every classroom in Barcelona. That person with the tattoos and ripped jeans I assumed was a struggling artist? A pediatric surgeon. The suited businessman I thought was conservative? Runs a sustainable fashion startup. This city has taught me that diversity isn't just about nationality - it's about challenging the mental shortcuts my brain automatically creates.
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider">
+            <h2>Recent Reflections</h2>
+        </div>
+
+        <!-- Posts Grid -->
+        <div class="posts-grid" id="all-posts">
+            <!-- Class 1 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&h=400&fit=crop" alt="Icebreaker" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 1 - Introduction</span>
+                    <h3 class="post-title">Breaking the Ice: When Research Meets Reality</h3>
+                    <p class="post-date">📅 Week 1 | January 2025</p>
+                    <p class="post-excerpt">
+                        The "Words Experiment" on day one wasn't just an activity - it was a mirror reflecting how my brain processes social information. We were shown words for milliseconds and asked to recall them. The fascinating part? The words with emotional charge stuck better than neutral ones.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 My Reality</strong>
+                        This explains why I remember the intense debate about sustainability in my International Business class, but can't recall last week's accounting lecture. In Barcelona, the emotionally charged moments - getting lost in Gràcia, the first time I ordered coffee in Spanish, the sunset from Park Güell - these are my anchored memories. Maybe learning isn't just about repetition; it's about emotional resonance.
+                    </div>
+                    <div class="media-gallery">
+                        <div class="media-item">📖</div>
+                        <div class="media-item">🧩</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 2 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=400&fit=crop" alt="Culture" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 2 - Culture</span>
+                    <h3 class="post-title">Cultural Embeddedness: I'm Not Just Me</h3>
+                    <p class="post-date">📅 Week 1 | January 2025</p>
+                    <p class="post-excerpt">
+                        The simulation game hit hard. We were assigned cultural roles and had to complete tasks - but the unspoken rules of each culture made simple collaboration nearly impossible. What feels "polite" in my culture reads as "cold" in another. What's "direct communication" to me is "rude" to someone else.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 My Cultural Lens</strong>
+                        I never realized how American I am until I left America. In Barcelona, my directness comes across as abrupt. My need for personal space seems standoffish. Even my smile - automatic in the US - feels performative here. Culture isn't just what I do; it's the invisible water I've been swimming in my whole life. This class is teaching me to see the fishbowl.
+                    </div>
+                    <div class="media-gallery">
+                        <div class="media-item">🌐</div>
+                        <div class="media-item">🎭</div>
+                        <div class="media-item">🗣️</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 3 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1555992336-fb0d29498b13?w=800&h=400&fit=crop" alt="Hofstede" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 3 - Hofstede's Dimensions</span>
+                    <h3 class="post-title">The Wendy Peterson Case: When Cultures Clash at Work</h3>
+                    <p class="post-date">📅 Week 2 | January 2025</p>
+                    <p class="post-excerpt">
+                        Hofstede's framework gave me language for what I've been feeling: power distance, uncertainty avoidance, masculinity vs. femininity. The Wendy Peterson case brought it into sharp focus - an American manager in a Korean context, making "right" decisions that failed spectacularly because cultural context matters more than competence.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 Barcelona Business Lessons</strong>
+                        My internship here suddenly makes sense. The Spanish preference for relationship-building before business (high context culture) clashed with my American "let's get to the point" approach (low context). I thought they were wasting time with coffee breaks; they thought I was transactional and cold. Neither was wrong - we were just operating on different cultural operating systems.
+                    </div>
+                    <div class="media-gallery">
+                        <div class="media-item">💼</div>
+                        <div class="media-item">🤝</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 4 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&h=400&fit=crop" alt="Uganda" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 4 - Cognitive Diversity</span>
+                    <h3 class="post-title">Uganda Lessons: Diversity Beyond Demographics</h3>
+                    <p class="post-date">📅 Week 2 | January 2025</p>
+                    <p class="post-excerpt">
+                        Joan Carles Bartra's talk about working in Uganda shattered my assumptions about diversity. He spoke about "cultivating unity in diversity" and "intellectual diversity" - concepts that go far beyond race, gender, and nationality. Cognitive diversity means different thinking styles, problem-solving approaches, and worldviews.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 Redefining Diversity</strong>
+                        I've been thinking about diversity all wrong. I focused on visible differences while ignoring cognitive ones. My study group here is demographically diverse (Spain, China, Brazil, US), but we all think the same way - analytical, type-A, grade-focused. Real innovation comes from intellectual diversity: dreamers AND doers, introverts AND extroverts, risk-takers AND stabilizers. The reading about African business culture reinforced this: success requires understanding not just what people look like, but how they think.
+                    </div>
+                    <div class="media-gallery">
+                        <div class="media-item">🌍</div>
+                        <div class="media-item">💡</div>
+                        <div class="media-item">🧩</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 5 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&h=400&fit=crop" alt="DEI" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 5 - DEI</span>
+                    <h3 class="post-title">From Brain to Behavior: The Neuroscience of Bias</h3>
+                    <p class="post-date">📅 Week 3 | February 2025</p>
+                    <p class="post-excerpt">
+                        Guest speaker Dominique Steinebach's presentation on "DEI: From Brain to Behavior" was uncomfortable in the best way. Learning that our brains are literally wired for in-group preference - that bias isn't a moral failing but a neural shortcut - was both relieving and terrifying.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 Confronting My Own Bias</strong>
+                        I caught myself yesterday making assumptions about a classmate's English proficiency based on their accent. The shame hit hard, but Dominique's talk reminded me: awareness is the first step. I'm learning that diversity work isn't about being "woke" or performative - it's about constantly questioning the automatic categorizations my amygdala creates. Barcelona's incredible diversity is my real-time laboratory for this work.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 6 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1551269901-5c5e14c25df7?w=800&h=400&fit=crop" alt="First Impressions" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 6 - Social Cognition</span>
+                    <h3 class="post-title">First Impressions: The Streets of Barcelona Experiment</h3>
+                    <p class="post-date">📅 Week 3 | February 2025</p>
+                    <p class="post-excerpt">
+                        The street social experiment about first impressions completely shifted how I think about snap judgments. We observed strangers on La Rambla for 30 seconds, wrote down impressions, then actually talked to them. The disconnect between perception and reality was humbling. Social schemas are mental shortcuts - efficient but often wrong.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 Challenging My Schemas</strong>
+                        The tattooed person I labeled "struggling artist"? Pediatric surgeon. The suited businessman I assumed was conservative? Runs a sustainable fashion startup. The elderly woman I thought was traditional? Retired DJ who still spins at underground clubs. This city has taught me that diversity isn't just about nationality - it's about shattering the mental categories my brain automatically creates. The reading on clothing psychology and first impressions made me realize I judge books by covers constantly, and I'm usually wrong.
+                    </div>
+                    <div class="media-gallery">
+                        <div class="media-item">👀</div>
+                        <div class="media-item">🧠</div>
+                        <div class="media-item">🎭</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 7 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=400&fit=crop" alt="Attribution" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 7 - Attribution</span>
+                    <h3 class="post-title">The Telephone Game: How Rumors Reshape Reality</h3>
+                    <p class="post-date">📅 Week 4 | February 2025</p>
+                    <p class="post-excerpt">
+                        The classic telephone game revealed something disturbing: by the time a message passed through 10 people, it wasn't just distorted - it had been reinterpreted to fit our pre-existing schemas. Attribution theory explains why we blame the person instead of the situation, why we see patterns that don't exist.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 Marketing Implications</strong>
+                        As a Business major, this hit different. Consumer behavior isn't rational - it's attributional. If a product fails, customers attribute it to quality (internal) rather than their own misuse (external). This is why Apple's genius is in error messages: "Your connection appears to be offline" vs. "Failed to connect" - same problem, different attribution. I'm rethinking every campaign I've analyzed.
+                    </div>
+                    <div class="media-gallery">
+                        <div class="media-item">📱</div>
+                        <div class="media-item">💡</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 8 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1516486392848-8b67ef89f113?w=800&h=400&fit=crop" alt="Self and Identity" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 8 - Self & Identity</span>
+                    <h3 class="post-title">The Alter Ego Exercise: Meeting My Multiple Selves</h3>
+                    <p class="post-date">📅 Week 4 | February 2025</p>
+                    <p class="post-excerpt">
+                        Creating an "alter ego" - the version of myself I'd be if societal constraints disappeared - was more revealing than any personality test. The identity matrix showed me I'm performing different selves in different contexts: student-me, daughter-me, Barcelona-me, Instagram-me.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 The Instagram Paradox</strong>
+                        The debate about "needing likes on social media" got heated. I defended the position that it's shallow, but privately? I refresh my posts constantly. This course is teaching me that the public self vs. private self gap is normal, but when it's too wide, it causes psychological dissonance. My Barcelona Instagram shows spontaneous adventures, but I spent 20 minutes staging that "candid" shot at Bunkers del Carmel. Who's the real me?
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 9 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&h=400&fit=crop" alt="Attitudes" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 9 - Attitudes</span>
+                    <h3 class="post-title">Values, Attitudes, Beliefs: Unpacking My Mental Hierarchy</h3>
+                    <p class="post-date">📅 Week 5 | February 2025</p>
+                    <p class="post-excerpt">
+                        The "Values, Attitudes, Beliefs, and Insight" exercise forced me to map my mental architecture. I learned that values are deep and stable (equality, freedom, growth), attitudes are evaluations of those values (pro-immigration, pro-sustainability), and beliefs are the cognitive pieces that support them. But they don't always align.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 Cognitive Dissonance Alert</strong>
+                        I discovered hypocrisy I didn't want to see. Value: environmental sustainability. Belief: individual actions matter. Attitude: I support green policies. Behavior: I flew to Barcelona (massive carbon footprint) and eat meat daily. The gap between my stated values and actual behavior is embarrassing. This module taught me that changing behavior requires changing the underlying beliefs - or accepting I don't actually hold the value as deeply as I claim.
+                    </div>
+                    <div class="media-gallery">
+                        <div class="media-item">🌱</div>
+                        <div class="media-item">⚖️</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 10 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=400&fit=crop" alt="Persuasion" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 10 - Persuasion</span>
+                    <h3 class="post-title">The Method: Selling Yourself Under Pressure</h3>
+                    <p class="post-date">📅 Week 5 | February 2025</p>
+                    <p class="post-excerpt">
+                        The scene from "The Method" where candidates have to sell themselves in role-play was brutal to watch. Persuasive communication isn't about facts - it's about framing, ethos, and emotional resonance. We analyzed how marketers use reactance theory (telling me I can't have something makes me want it more) and cognitive dissonance (creating a gap between current state and desired state).
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 I Am The Product</strong>
+                        Job hunting in Barcelona has become a psychological experiment. I'm not selling my skills; I'm creating cognitive dissonance in employers - showing them the gap between their current team and what they could have (me). I use scarcity ("I'm considering other offers"), social proof ("My professor recommended me"), and central route persuasion (data on my results) vs. peripheral route (polished resume design). It's manipulative, it works, and I'm simultaneously proud and disgusted.
+                    </div>
+                    <div class="media-gallery">
+                        <div class="media-item">🎯</div>
+                        <div class="media-item">🧠</div>
+                        <div class="media-item">💼</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 11 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1577760258779-e787a1733016?w=800&h=400&fit=crop" alt="Power" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 11 - Social Influence</span>
+                    <h3 class="post-title">Silent Power: McCain vs. Obama Without Sound</h3>
+                    <p class="post-date">📅 Week 6 | February 2025</p>
+                    <p class="post-excerpt">
+                        We watched the McCain vs. Obama debate on mute, analyzing only body language and nonverbal cues. The power dynamics were staggering - Obama's open posture and deliberate gestures vs. McCain's defensive crossed arms and tight movements. Without hearing a word, we could see who controlled the room.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 Reading the Room</strong>
+                        I started watching people in cafes here with sound off (metaphorically). The couple arguing without raising voices - crossed arms, angled away, minimal eye contact. The business meeting at the next table - the person at the head leaning back (power), everyone else leaning in (submission). I'm learning that words are the least important part of communication. In Barcelona, where I don't always speak fluent Spanish, nonverbal communication has become my superpower.
+                    </div>
+                    <div class="media-gallery">
+                        <div class="media-item">👁️</div>
+                        <div class="media-item">🤝</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 12 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=800&h=400&fit=crop" alt="12 Angry Men" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 12 - Minority Influence</span>
+                    <h3 class="post-title">12 Angry Men: The Anatomy of Changing Minds</h3>
+                    <p class="post-date">📅 Week 7 | February 2025</p>
+                    <p class="post-excerpt">
+                        Juror #8's transformation of the group wasn't magic - it was textbook minority influence. Consistency without rigidity. Questioning without attacking. Creating doubt through Socratic questioning rather than assertion. By the end, 11 men who were certain of guilt had completely reversed their position.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 Being The Dissenter</strong>
+                        I've been the silent majority in too many meetings. Last week, in our marketing group project, everyone agreed on a campaign I thought was ethically questionable. I stayed quiet. After this film, I spoke up in our next meeting - not aggressively, but persistently. "Have we considered...?" "What if we're wrong about...?" One person agreed. Then another. We changed direction. I learned that courage + consistency + respect = influence, even as the minority.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 13 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&h=400&fit=crop" alt="Midterm" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 13 - Midterm Exam</span>
+                    <h3 class="post-title">Testing What I've Actually Learned</h3>
+                    <p class="post-date">📅 Week 7 | February 2025</p>
+                    <p class="post-excerpt">
+                        The midterm was a turning point. Not just an exam, but a forced pause to consolidate seven weeks of rapid-fire concepts. Studying for it meant revisiting every module - cultural dimensions, attribution theory, attitudes, persuasion, social influence, minority influence - and seeing how they all connect. The exam tested not just memorization, but application: real scenarios where I had to diagnose which psychological principle was at play.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 What I Actually Retained</strong>
+                        Preparing for this exam revealed what stuck versus what I'd passively consumed. I realized I deeply understood the concepts I'd lived - Hofstede's dimensions made sense because I'd experienced the culture clash at my internship. Attribution theory clicked because I'd caught myself making fundamental attribution errors on the metro. But the readings I'd skimmed? Gone. The theories I hadn't applied? Fuzzy. The exam forced me to actually synthesize rather than just absorb. I made connections I hadn't seen before: how persuasion relates to attitude change, how minority influence challenges conformity, how all of it plays out in my daily Barcelona life. Testing myself wasn't just evaluation - it was consolidation. It transformed scattered knowledge into a framework I can actually use. The grade mattered less than realizing I'm not just studying social psychology; I'm starting to think like a social psychologist.
+                    </div>
+                    <div class="media-gallery">
+                        <div class="media-item">📚</div>
+                        <div class="media-item">🧠</div>
+                        <div class="media-item">✍️</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 14 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&h=400&fit=crop" alt="Groups" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 14 - People in Groups</span>
+                    <h3 class="post-title">Finding Nemo, Finding My Role: Belbin's Team Types</h3>
+                    <p class="post-date">📅 Week 8 | March 2025</p>
+                    <p class="post-excerpt">
+                        Using scenes from Finding Nemo to learn Belbin's team roles was unexpectedly profound. Marlin (the completer-finisher, detail-oriented but anxious). Dory (the resource investigator, networked but scattered). Nemo (the team worker, collaborative but lacks confidence). Every successful team needs all these roles, but we tend to value some over others.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 I'm Not a Leader, I'm a Shaper</strong>
+                        The Belbin assessment revealed I'm a "Shaper" - driven, dynamic, thrives on challenges, but can be abrasive and offend others. This explained every failed group project in my life. I thought I was being a leader; I was actually bulldozing. My Barcelona study group has a natural "coordinator" who moderates. Instead of fighting for control, I've learned to channel my shaper energy into problem-solving, not people-managing. Better results, less conflict.
+                    </div>
+                    <div class="media-gallery">
+                        <div class="media-item">🎬</div>
+                        <div class="media-item">🐠</div>
+                        <div class="media-item">👥</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 15 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&h=400&fit=crop" alt="Collaboration" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 15 - Group Dynamics</span>
+                    <h3 class="post-title">Broken Squares: Why Helping Hurts</h3>
+                    <p class="post-date">📅 Week 8 | March 2025</p>
+                    <p class="post-excerpt">
+                        The broken squares exercise seemed simple: each person gets puzzle pieces, work together to make squares. The twist? You can give pieces away but can't take them or speak. The frustration was real. People hoarded pieces that didn't fit their square but completed someone else's. Success required sacrifice and trust.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 Collaboration ≠ Competition</strong>
+                        This exercise mirrored my study abroad experience perfectly. In group projects, I've been holding onto "my" contributions (my pieces) instead of seeing the collective goal. The outdoor team-building activity reinforced this: when we stopped optimizing individual performance and started optimizing team performance, we succeeded faster. Barcelona is teaching me that in international contexts, winning together beats winning alone.
+                    </div>
+                    <div class="media-gallery">
+                        <div class="media-item">🧩</div>
+                        <div class="media-item">🤝</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 16 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&h=400&fit=crop" alt="Leadership" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 16 - Leadership</span>
+                    <h3 class="post-title">Dali's Tower: When Plans Collapse</h3>
+                    <p class="post-date">📅 Week 9 | March 2025</p>
+                    <p class="post-excerpt">
+                        The Dali's Tower demonstration was a masterclass in leadership styles. One classmate stood blindfolded at the front of the room attempting to build a tower while the rest of us gave instructions. The twist? We rotated through different leadership approaches - authoritarian, democratic, laissez-faire - to see how each style affected performance, stress levels, and outcomes.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 Leadership Styles in Real Time</strong>
+                        Watching our blindfolded classmate struggle under authoritarian commands ("Put it there! No, left! FASTER!") versus thrive under democratic guidance ("What do you think would work? Try this approach") was eye-opening. The laissez-faire round was chaos - too much freedom without structure led to paralysis. I realized effective leadership isn't one-size-fits-all. Context matters. Crisis needs directive leadership. Innovation needs collaborative leadership. And the best leaders adapt their style to the situation and person, not rigidly stick to one approach.
+                    </div>
+                    <div class="media-gallery">
+                        <div class="media-item">🏗️</div>
+                        <div class="media-item">📐</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 17 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=400&fit=crop" alt="Hausser Case" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 17 - Leadership Decisions</span>
+                    <h3 class="post-title">Hausser Food Company: The Cost of Nice</h3>
+                    <p class="post-date">📅 Week 9 | March 2025</p>
+                    <p class="post-excerpt">
+                        The Hausser case study presented an impossible dilemma: a beloved, long-tenured employee who's no longer performing. Fire her and destroy morale? Keep her and accept mediocrity? The class debated for an hour. No one had a good answer because there isn't one - leadership often means choosing between bad options.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 Kindness ≠ Weakness</strong>
+                        I've always avoided conflict, thinking it made me a good person. This case taught me that avoiding hard conversations is actually unkind - to the person, the team, and the organization. Real compassion sometimes means difficult honesty. I thought about my internship manager here who gave me tough feedback last month. I was hurt, but she was right. She cared enough to help me improve rather than letting me fail comfortably.
+                    </div>
+                    <div class="media-gallery">
+                        <div class="media-item">⚖️</div>
+                        <div class="media-item">💼</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 18 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=800&h=400&fit=crop" alt="Apollo 13" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 18 - Crisis Leadership</span>
+                    <h3 class="post-title">Apollo 13: Leadership When Failure Is Not An Option</h3>
+                    <p class="post-date">📅 Week 10 | March 2025</p>
+                    <p class="post-excerpt">
+                        Connecting Apollo 13 to the decision-making theory from 12 Angry Men was brilliant. Both show leadership under extreme pressure, but different types. Juror #8 had time to persuade through logic. Gene Kranz had seconds to make life-or-death calls. Both succeeded, but through radically different approaches.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 Crisis Reveals Character</strong>
+                        The outdoor activity after this class tested us. Our team had to solve a problem with incomplete information and time pressure. I watched our natural leaders emerge - not the loudest voices, but the calmest. The person who asked clarifying questions. The one who broke down the problem into manageable pieces. I learned that in crisis, leadership isn't about having all the answers; it's about process, trust, and keeping people focused when chaos threatens.
+                    </div>
+                    <div class="media-gallery">
+                        <div class="media-item">🚀</div>
+                        <div class="media-item">⏱️</div>
+                        <div class="media-item">🎯</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 19 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=800&h=400&fit=crop" alt="Prejudice" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 19 - Prejudice</span>
+                    <h3 class="post-title">Media Analysis: Stereotypes I Didn't See</h3>
+                    <p class="post-date">📅 Week 10 | March 2025</p>
+                    <p class="post-excerpt">
+                        We analyzed media clips, advertisements, and articles for stereotypes. Once you learn to see them, they're everywhere. Women in cleaning product ads. Men in car commercials. The "sassy Black friend" trope. The "tech-savvy Asian" stereotype. The "threatening" portrayal of certain neighborhoods. Patterns I'd internalized as "normal" revealed themselves as systematic bias.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 Unlearning What I Never Questioned</strong>
+                        This module is uncomfortable because it implicates me. I've laughed at jokes rooted in stereotypes. I've made assumptions based on appearance, accent, or neighborhood. Living in Barcelona has exposed me to my American-centric prejudices - I assumed everyone would speak English, that my cultural norms were universal, that "developed" meant "like America." I'm working on it, but awareness without action is just performance.
+                    </div>
+                    <div class="media-gallery">
+                        <div class="media-item">📺</div>
+                        <div class="media-item">👁️</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 20 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1573496773905-f5b17e717f05?w=800&h=400&fit=crop" alt="Remember the Titans" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 20 - Overcoming Prejudice</span>
+                    <h3 class="post-title">Remember the Titans: Contact Theory in Action</h3>
+                    <p class="post-date">📅 Week 11 | March 2025</p>
+                    <p class="post-excerpt">
+                        The film beautifully illustrated contact theory: prejudice decreases when groups interact under equal status, common goals, institutional support, and the possibility of friendship. Coach Boone forced integration through shared struggle (training camp), equal status (same uniforms, same field), and common purpose (winning). It worked, but not easily.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 Barcelona as Laboratory</strong>
+                        My study abroad group is a real-time contact theory experiment. We came from different countries with different stereotypes about each other. Americans are loud and ignorant. Chinese students are quiet and insular. Spanish students are lazy. Three months of shared projects, shared housing, shared struggle (navigating bureaucracy!) has demolished these stereotypes. We're not colorblind - we see and celebrate our differences - but we don't let categories define individuals.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 21 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1516714819001-8ee7a13b71d7?w=800&h=400&fit=crop" alt="Aggression" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 21 - Aggression</span>
+                    <h3 class="post-title">To Sir, With Love 2: Institutional Aggression</h3>
+                    <p class="post-date">📅 Week 11 | March 2025</p>
+                    <p class="post-excerpt">
+                        The film debate explored aggression beyond individual violence - structural, institutional, systemic aggression. How systems create conditions where aggression becomes rational. How media normalizes violence. How inequality and powerlessness breed frustration that manifests as aggression. The Thomas-Kilmann Conflict Mode Instrument revealed my conflict style: competing (assertive, uncooperative).
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 My Aggressive Tendencies</strong>
+                        The assessment was brutal. I default to "competing" in conflict - win at all costs. This explains why I escalate arguments instead of de-escalating. Why disagreements become debates become fights. The reading on reducing aggression offered hope: empathy training, modeling non-violent responses, addressing root causes (frustration, powerlessness). I'm practicing "collaborating" mode - high assertiveness, high cooperation. It's hard but effective.
+                    </div>
+                    <div class="media-gallery">
+                        <div class="media-item">⚡</div>
+                        <div class="media-item">🤝</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 22 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=800&h=400&fit=crop" alt="Prosocial" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 22 - Prosocial Behavior</span>
+                    <h3 class="post-title">Are You a Giver or a Taker? The Answer Changed Me</h3>
+                    <p class="post-date">📅 Week 13 | April 2025</p>
+                    <p class="post-excerpt">
+                        The TED Talk "Are You a Giver or a Taker?" by Adam Grant hit hard. Givers focus on what they can contribute. Takers focus on what they can get. Matchers keep score. Counterintuitively, givers are both the most successful AND the least successful people - it depends on whether they're strategic givers or self-sacrificing givers.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 Recovering Taker</strong>
+                        I've been a taker disguised as a matcher. I "help" when it benefits me or when I expect reciprocity. True prosocial behavior is costly - time, energy, resources - with no guarantee of return. This semester, I've been volunteering at a Barcelona community center teaching English. No resume boost, no course credit, just contribution. It's exhausting and fulfilling in ways I didn't expect. Maybe I'm becoming a strategic giver - helping others in ways that align with my strengths and energize rather than deplete me.
+                    </div>
+                    <div class="media-gallery">
+                        <div class="media-item">🤲</div>
+                        <div class="media-item">💚</div>
+                        <div class="media-item">🌟</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 23 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&h=400&fit=crop" alt="Attraction" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 23 - Attraction</span>
+                    <h3 class="post-title">Digital Dating: The Exchange Theory in Action</h3>
+                    <p class="post-date">📅 Week 14 | April 2025</p>
+                    <p class="post-excerpt">
+                        "Exploring Attraction in the Digital Age" activity deconstructed dating apps through social psychology. Exchange theory (relationships are cost-benefit analyses), attachment styles (anxious, avoidant, secure), proximity and familiarity effects. The most revealing part? We compared how a classmate wrote a flirty message versus how AI would craft one. The AI was smoother, more strategic, hitting psychological triggers - but completely lacked authenticity. Dating apps gamify attraction, reducing humans to swipeable profiles where everything is optimized and commodified.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 Barcelona Love Lessons</strong>
+                        I've been using dating apps here, and this module made me see the dysfunction. The AI-generated message was objectively "better" - it used reciprocity, created intrigue, demonstrated value - but it felt hollow. I'm shopping for partners like products - filtering by height, age, attractiveness. I'm anxiously attached (constant reassurance-seeking), which dating apps amplify. I match with people I'm physically attracted to but have nothing in common with. The reading on sustainable relationships emphasized shared values, commitment, and equity. I deleted the apps. If I meet someone in Barcelona, I want it to be through shared experience, not algorithmic optimization or AI-crafted charm.
+                    </div>
+                    <div class="media-gallery">
+                        <div class="media-item">❤️</div>
+                        <div class="media-item">📱</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class 24 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=800&h=400&fit=crop" alt="Helping" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag">Class 24 - Prosocial Behavior</span>
+                    <h3 class="post-title">The Bystander Effect: Why Good People Do Nothing</h3>
+                    <p class="post-date">📅 Week 14 | April 2025</p>
+                    <p class="post-excerpt">
+                        Our final module explored prosocial behavior and the psychology of helping. We studied the Kitty Genovese case and the bystander effect - the paradox that people are less likely to help when others are present. Diffusion of responsibility, pluralistic ignorance, evaluation apprehension. The class ran a simulation where we staged emergencies to see who would intervene. Most people didn't. Not because they were cruel, but because they assumed someone else would help.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 Becoming An Active Bystander</strong>
+                        This hit close to home. Last week on the metro, I watched a man harassing a woman. Twenty people in that car, including me. Nobody said anything. We all looked away, waiting for someone else to intervene. Learning about the bystander effect doesn't absolve me - it indicts me. I now understand the psychology (diffusion of responsibility, fear of embarrassment, uncertainty about whether help is needed), but understanding doesn't erase the shame. This class taught me social psychology isn't just about analyzing behavior - it's about changing it. I made a commitment: if I see something, I say something. I practice intervention strategies. I learned that even small actions (asking "Are you okay?" or "Do you need help?") can break the bystander paralysis and activate others. Barcelona has taught me many things, but this might be the most important: knowledge without action is just performance.
+                    </div>
+                    <div class="media-gallery">
+                        <div class="media-item">🤝</div>
+                        <div class="media-item">💪</div>
+                        <div class="media-item">🛡️</div>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="section-divider">
+            <h2>Additional Reflections</h2>
+        </div>
+
+        <!-- Quote Block -->
+        <blockquote class="quote-block">
+            "The most important thing in communication is hearing what isn't said. The art of reading between the lines is a lifelong quest of the wise."
+            <div class="quote-author"> -  Shannon L. Alder (Reflecting on Nonverbal Communication & Social Influence)</div>
+        </blockquote>
+
+        <div class="section-divider" style="margin-top: 6rem;">
+            <h2>Barcelona: Beyond The Classroom</h2>
+        </div>
+
+        <!-- Special Posts Section -->
+        <div class="posts-grid" style="margin-top: 3rem;">
+            <!-- Competency Development Post -->
+            <article class="post-card" style="grid-column: span 1;">
+                <img src="https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?w=800&h=400&fit=crop" alt="Barcelona Competency" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag" style="background: linear-gradient(135deg, var(--accent), #d4a84e);">🌟 Competency Reflection</span>
+                    <h3 class="post-title">The Competency I Didn't Know I Needed: Cultural Agility</h3>
+                    <p class="post-date">📅 Semester Reflection | April 2025</p>
+                    <p class="post-excerpt">
+                        When I arrived in Barcelona, I thought "cultural competency" meant learning some Spanish phrases and trying paella. Four months later, I realize it's a completely different skill set: the ability to code-switch between cultural contexts, to sit with ambiguity without needing resolution, to recognize that my way isn't the right way - just one way.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 Evidence of Growth</strong>
+                        <p style="margin-top: 0.5rem;">
+                            <strong>Then:</strong> I was frustrated by "mañana culture" - why can't people just be on time? Why does everything close for siesta? Why won't the bureaucrat just answer my question directly?<br><br>
+                            <strong>Now:</strong> I understand that time is culturally constructed. Relationship-building isn't inefficiency; it's how trust is established. Direct communication is valued in my culture but reads as rude in others. I've developed what this class calls "cultural intelligence" - the ability to function effectively in different cultural contexts.<br><br>
+                            <strong>Application:</strong> In my internship at a Spanish marketing firm, I learned to start meetings with personal conversation before business. To phrase requests as suggestions rather than demands. To read the room's nonverbal cues before speaking. To value the collective decision over individual brilliance.<br><br>
+                            <strong>Future Impact:</strong> In an interconnected global economy, this competency is invaluable. I can now navigate multicultural teams, adapt my leadership style to cultural contexts, and recognize when cultural misattribution is happening. Barcelona didn't just teach me Social Psychology - it made me live it.
+                        </p>
+                    </div>
+                    <div class="media-gallery">
+                        <div class="media-item">🌍</div>
+                        <div class="media-item">🧠</div>
+                        <div class="media-item">🚀</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Cultural Experience Post -->
+            <article class="post-card" style="grid-column: span 1;">
+                <img src="https://images.unsplash.com/photo-1583422409516-2895a77efded?w=800&h=400&fit=crop" alt="Barcelona Culture" class="post-header-img">
+                <div class="post-content">
+                    <span class="post-tag" style="background: linear-gradient(135deg, var(--secondary), #1f4739);">🎨 Cultural Experience</span>
+                    <h3 class="post-title">Carnaval: When Barcelona Puts on a Mask</h3>
+                    <p class="post-date">📅 Cultural Highlight | February 2025</p>
+                    <p class="post-excerpt">
+                        Barcelona's Carnaval transformed the city into a week-long explosion of costumes, parades, and street parties. From the massive Rua de Carnaval parade down Avinguda Paral·lel to neighborhood celebrations in Gràcia and Poble Sec, the entire city participated in this pre-Lenten ritual of excess and liberation. Giants, devils, drummers, elaborate floats - and thousands of people in costume, anonymous behind masks, celebrating together.
+                    </p>
+                    <div class="post-reflection">
+                        <strong>💭 Social Psychology in Action</strong>
+                        <p style="margin-top: 0.5rem;">
+                            <strong>Deindividuation & Anonymity:</strong> The moment I put on a mask, something shifted. Anonymity lowered my inhibitions - I danced with strangers, joined parade lines, shouted along with crowds. This is classic deindividuation theory: when individual identity is obscured, people become part of the collective, acting in ways they normally wouldn't. The masks weren't just costumes; they were permission to shed social constraints.<br><br>
+                            <strong>Social Identity & Belonging:</strong> Neighborhoods competed with elaborate themes and coordinated group costumes. I watched Gràcia residents transform their streets into a pirate invasion while Poble Sec became a disco wonderland. This wasn't random fun - it was fierce local pride. Tajfel's social identity theory played out in real time: in-group solidarity, out-group competition, and collective identity expressed through shared celebration.<br><br>
+                            <strong>Cultural Rituals & Social Cohesion:</strong> Carnaval isn't just a party - it's a pressure valve. After weeks of winter gloom and daily routines, the city collectively releases tension through controlled chaos. Durkheim would recognize this: ritual celebrations that reinforce social bonds, establish shared values, and remind everyone they're part of something larger than themselves.<br><br>
+                            <strong>Transformation:</strong> I arrived at Carnaval as an observer, camera ready, maintaining my American distance. But my Spanish classmates pulled me into their group costume, painted my face, taught me the chants. By the end of the parade, I wasn't documenting culture - I was performing it. Culture isn't something you observe from outside; it's something you enter, embody, and carry with you. Barcelona changed me not through lectures but through lived experience - festivals, failures, friendships, and the daily practice of being a stranger becoming less strange.
+                        </p>
+                    </div>
+                    <div class="media-gallery">
+                        <div class="media-item">🎭</div>
+                        <div class="media-item">🎉</div>
+                        <div class="media-item">❤️</div>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- About Section -->
+        <section id="about" style="margin-top: 5rem; background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 4px 20px var(--shadow);">
+            <h2 style="font-family: 'Crimson Pro', serif; font-size: 2.5rem; margin-bottom: 1.5rem; color: var(--secondary);">About This Blog</h2>
+            <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem;">
+                This blog chronicles my journey through Social Psychology while studying abroad in Barcelona. Each post represents a class session where I've grappled with complex psychological concepts and connected them to my lived experience as a student navigating a new culture.
+            </p>
+            <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem;">
+                The blog serves as both an academic requirement and a personal archive - a space where theory meets reality, where textbook concepts collide with the vibrant chaos of Barcelona life. From understanding attribution theory while getting lost in Gothic Quarter to applying persuasion principles in Boqueria Market negotiations, this city has been my living laboratory.
+            </p>
+            <div style="background: var(--cream); padding: 2rem; border-radius: 12px; margin-top: 2rem;">
+                <h3 style="font-family: 'Crimson Pro', serif; font-size: 1.5rem; margin-bottom: 1rem; color: var(--primary);">📚 Course Structure</h3>
+                <ul style="list-style: none; line-height: 2;">
+                    <li>✅ 24 Class Reflections</li>
+                    <li>✅ 1 Competency Development Post</li>
+                    <li>✅ 1 Cultural Experience Summary</li>
+                    <li>✅ Integration of multimedia (images, videos, infographics)</li>
+                    <li>✅ Deep personal reflections connecting theory to practice</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Mind Matters | Social Psychology Blog | Barcelona Spring 2025</p>
+        <p style="margin-top: 1rem; opacity: 0.6;">Exploring the intersection of psychology, culture, and personal growth</p>
+    </footer>
+
+    <script>
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / windowHeight) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Smooth Scroll for Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Lazy Loading for Images
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.classList.remove('loading-placeholder');
+                        observer.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('.post-header-img').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+    </script>
+</body>
+</html>
